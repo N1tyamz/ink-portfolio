@@ -1,7 +1,16 @@
 'use client';
 
 import { useState } from 'react';
-import { ME, SKILLS, STEP_ICON_PATHS, STEPS, WORK } from '@/lib/data';
+import {
+  CERTIFICATIONS,
+  CREDENTIALS,
+  EDUCATION,
+  ME,
+  SKILLS,
+  STEP_ICON_PATHS,
+  STEPS,
+  WORK,
+} from '@/lib/data';
 import { Handwritten } from './Handwritten';
 import { WaxSeal } from './Props';
 import { WorkVisual } from './WorkVisual';
@@ -95,6 +104,71 @@ export function WorkSection() {
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
           ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function CredentialsSection() {
+  return (
+    <section id="credentials" className="section credentials" aria-labelledby="credentials-title">
+      <div className="container">
+        <p className="kicker" data-fade="credentials-kicker">
+          {CREDENTIALS.kicker}
+        </p>
+        <Handwritten
+          id="credentials-title"
+          className="hand-heading"
+          text={CREDENTIALS.heading}
+          writeKey="credentials"
+        />
+        <p className="credentials__intro" data-fade="credentials-intro">
+          {CREDENTIALS.intro}
+        </p>
+
+        <div className="credentials__block">
+          <h3 className="kicker" data-fade="credentials-edu">
+            Education
+          </h3>
+          <ol className="edu-list" data-fade="credentials-edu">
+            {EDUCATION.map((item) => (
+              <li key={item.id} className="edu-item">
+                <p className="edu-item__period">{item.period}</p>
+                <div className="edu-item__body">
+                  <h4 className="edu-item__school">{item.school}</h4>
+                  <p className="edu-item__credential">
+                    {item.credential}
+                    <span>{item.place}</span>
+                  </p>
+                  <p className="edu-item__note">{item.note}</p>
+                  <ul className="edu-item__tags" aria-label="Highlights">
+                    {item.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="credentials__block credentials__block--certs">
+          <h3 className="kicker" data-fade="credentials-certs">
+            Certifications
+          </h3>
+          <div className="cert-grid">
+            {CERTIFICATIONS.map((cert) => (
+              <article key={cert.id} className="cert-card" data-card>
+                <div className="cert-card__head">
+                  <span className="cert-card__issuer">{cert.issuer}</span>
+                  <span className="cert-card__stamp">{cert.date}</span>
+                </div>
+                <h4 className="cert-card__title">{cert.name}</h4>
+                <p className="cert-card__how">{cert.how}</p>
+              </article>
+            ))}
+          </div>
         </div>
       </div>
     </section>

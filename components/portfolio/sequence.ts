@@ -241,11 +241,13 @@ export function buildSequence(root: HTMLElement, group: SVGGElement): BuildResul
     about: q<HTMLElement>('[data-write="about"]'),
     process: q<HTMLElement>('[data-write="process"]'),
     work: q<HTMLElement>('[data-write="work"]'),
+    credentials: q<HTMLElement>('[data-write="credentials"]'),
     contact: q<HTMLElement>('[data-write="contact"]'),
     stepTitles: STEPS.map((_, i) => q<HTMLElement>(`[data-write="step-${i}"]`)),
     stepNums: STEPS.map((_, i) => q<HTMLElement>(`[data-step-num="${i}"]`)),
     iconBoxes: STEPS.map((_, i) => q<HTMLElement>(`[data-icon-box="${i}"]`)),
-    cards: qa<HTMLElement>('[data-card]'),
+    workCards: qa<HTMLElement>('#work [data-card]'),
+    certCards: qa<HTMLElement>('#credentials [data-card]'),
     contactSection: q<HTMLElement>('[data-contact-section]'),
     contactBtn: q<HTMLElement>('[data-contact-btn]'),
     seal: q<HTMLElement>('[data-seal]'),
@@ -260,11 +262,13 @@ export function buildSequence(root: HTMLElement, group: SVGGElement): BuildResul
     about: rawChars(els.about),
     process: rawChars(els.process),
     work: rawChars(els.work),
+    credentials: rawChars(els.credentials),
     contact: rawChars(els.contact),
     stepTitles: els.stepTitles.map((el) => rawChars(el)),
     stepNums: els.stepNums.map((el) => toRect(el.getBoundingClientRect())),
     iconBoxes: els.iconBoxes.map((el) => toRect(el.getBoundingClientRect())),
-    cards: els.cards.map((el) => ({ el, rect: toRect(el.getBoundingClientRect()) })),
+    workCards: els.workCards.map((el) => ({ el, rect: toRect(el.getBoundingClientRect()) })),
+    certCards: els.certCards.map((el) => ({ el, rect: toRect(el.getBoundingClientRect()) })),
     contactSection: toRect(els.contactSection.getBoundingClientRect()),
     contactBtn: toRect(els.contactBtn.getBoundingClientRect()),
     sealSize: els.seal.offsetWidth || 88,
@@ -569,22 +573,43 @@ export function buildSequence(root: HTMLElement, group: SVGGElement): BuildResul
   schedulePath(underline);
   prevPoint = underline.endPt;
 
-  for (let ci = 0; ci < raw.cards.length; ci++) {
-    const card = raw.cards[ci];
-    const r = card.rect;
-    const tickPts: Pt[] = [
-      { x: r.right - 44, y: r.top - 16 },
-      { x: r.right - 32, y: r.top - 3 },
-      { x: r.right - 27, y: r.top - 6 },
-      { x: r.right - 5, y: r.top - 32 },
-    ];
-    const tick = makePathPiece(catmullRomPath(tickPts), { kind: 'ink', id: `tick-${ci}`, sw: 3.2, cardEl: card.el });
-    addMove(tick.startPt);
-    schedulePath(tick);
-    prevPoint = tick.endPt;
-  }
+  const scheduleCardTicks = (cards: ReadonlyArray<{ el: HTMLElement; rect: Rect }>, prefix: string) => {
+    for (let ci = 0; ci < cards.length; ci++) {
+      const card = cards[ci];
+      const r = card.rect;
+      const tickPts: Pt[] = [
+        { x: r.right - 44, y: r.top - 16 },
+        { x: r.right - 32, y: r.top - 3 },
+        { x: r.right - 27, y: r.top - 6 },
+        { x: r.right - 5, y: r.top - 32 },
+      ];
+      const tick = makePathPiece(catmullRomPath(tickPts), { kind: 'ink', id: `${prefix}-${ci}`, sw: 3.2, cardEl: card.el });
+      addMove(tick.startPt);
+      schedulePath(tick);
+      prevPoint = tick.endPt;
+    }
+  };
 
-  /* ----------------------------- 5. Contact ------------------------ */
+  scheduleCardTicks(raw.workCards, 'tick');
+
+  /* --------------------------- 5. Credentials ---------------------- */
+  const credentialsPiece = makeWrite('credentials', els.credentials, raw.credentials, [
+    { key: 'credentials-kicker', at: 0.1 },
+    { key: 'credentials-intro', at: 0.35 },
+    { key: 'credentials-edu', at: 0.55 },
+    { key: 'credentials-certs', at: 0.8 },
+  ]);
+  addThreadTo(writeStart(credentialsPiece));
+  scheduleWrite(credentialsPiece);
+  prevPoint = writeEnd(credentialsPiece);
+
+  scheduleCardTicks(raw.certCards, 'cert-tick');
+
+  // Start the thread to Contact from below the certificate slips so it never crosses a card.
+  const lastCert = raw.certCards[raw.certCards.length - 1]?.rect;
+  if (lastCert) addMove({ x: lastCert.cx, y: lastCert.bottom + 40 });
+
+  /* ----------------------------- 6. Contact ------------------------ */
   const contactPiece = makeWrite('contact', els.contact, raw.contact, [{ key: 'contact-kicker', at: 0.08 }]);
   addThreadTo(writeStart(contactPiece));
   scheduleWrite(contactPiece);

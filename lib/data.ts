@@ -115,6 +115,121 @@ export const WORK: ReadonlyArray<{
   },
 ];
 
+export const CREDENTIALS = {
+  kicker: 'Education & certifications',
+  heading: 'How I learned, and how I proved it.',
+  intro:
+    "None of these were collected for a wall. Astana IT University gave me the security foundations, a research study at the Matsuo-Iwasawa Laboratory in Tokyo taught me how human–AI interaction is actually investigated, and every certificate below came from finishing the coursework and sitting the assessment. Here is where each one came from.",
+} as const;
+
+export type EducationId = 'aitu' | 'matsuo-lab' | 'vijaybhoomi' | 'cbse';
+
+export const EDUCATION: ReadonlyArray<{
+  id: EducationId;
+  period: string;
+  school: string;
+  place: string;
+  credential: string;
+  note: string;
+  tags: ReadonlyArray<string>;
+}> = [
+  {
+    id: 'aitu',
+    period: '2025 — now',
+    school: 'Astana IT University',
+    place: 'Astana, Kazakhstan',
+    credential: 'B.Sc. Cybersecurity',
+    note: 'Studying on a Kazakhstan government scholarship (EQF Level 5, Class of 2028): Python and C++, discrete mathematics, computer architecture, Linux and operating systems, TCP/IP and OSI networking, cryptography, access control and authentication, and traffic analysis in Wireshark.',
+    tags: ['Government scholarship', 'EQF Level 5', 'Class of 2028'],
+  },
+  {
+    id: 'matsuo-lab',
+    period: '2026',
+    school: 'Matsuo-Iwasawa Laboratory, The University of Tokyo',
+    place: 'Tokyo, Japan · GCI World',
+    credential: 'Research study — Human–AI interaction',
+    note: 'Selected for a research study at the Matsuo Lab through GCI World, where I co-authored “The Parasocial Relationship with AI” — examining how emotional attachment and perceived social connection with conversational AI shape trust, dependency and decision-making. The paper was prepared for submission through the IEEE Microsoft CMT system.',
+    tags: ['GCI World', 'Human–AI interaction', 'IEEE Microsoft CMT'],
+  },
+  {
+    id: 'vijaybhoomi',
+    period: '2024 — 2025',
+    school: 'Vijaybhoomi University',
+    place: 'Mumbai, India',
+    credential: 'Diploma in Computer Science with AI & ML',
+    note: 'Where the AI foundation was laid (EQF Level 5): Python, data structures, object-oriented programming and algorithms, supervised and unsupervised machine learning, NumPy, Pandas, statistics, data visualisation, and model training and evaluation.',
+    tags: ['EQF Level 5', 'Machine learning foundations'],
+  },
+  {
+    id: 'cbse',
+    period: '2021 — 2023',
+    school: 'Central Board of Secondary Education',
+    place: 'Etawah, India',
+    credential: 'Higher Secondary Education — Science',
+    note: 'Physics, chemistry, mathematics and computer science — the science stream where computing first became the plan (EQF Level 4).',
+    tags: ['EQF Level 4', 'Science stream'],
+  },
+];
+
+export type CertId =
+  | 'nasa-open-science'
+  | 'red-hat-rh124'
+  | 'cisco-junior-cyber'
+  | 'ibm-ml'
+  | 'ibm-ai'
+  | 'event-management';
+
+export const CERTIFICATIONS: ReadonlyArray<{
+  id: CertId;
+  issuer: string;
+  date: string;
+  name: string;
+  how: string;
+}> = [
+  {
+    id: 'nasa-open-science',
+    issuer: 'NASA',
+    date: 'Aug 2026',
+    name: 'Open Science 101',
+    how: "Worked through NASA's Open Science 101 curriculum — open data, open code, open results and reproducible research — so the labs and papers I publish are ones other people can actually rerun.",
+  },
+  {
+    id: 'red-hat-rh124',
+    issuer: 'Red Hat',
+    date: 'Jun 2026',
+    name: 'System Administration I (RH124 – RHA), v10',
+    how: "Completed Red Hat's RH124 administration track on RHEL and passed its practical assessment: users and permissions, services, networking, storage, and fixing a broken system from the command line.",
+  },
+  {
+    id: 'cisco-junior-cyber',
+    issuer: 'Cisco',
+    date: 'Feb 2026',
+    name: 'Junior Cybersecurity Analyst',
+    how: 'Finished the Cisco Junior Cybersecurity Analyst path — threat actors, attack surfaces and defensive monitoring — alongside building my own SOC and ransomware-detection lab.',
+  },
+  {
+    id: 'ibm-ml',
+    issuer: 'IBM',
+    date: 'Dec 2025',
+    name: 'Machine Learning (SkillsBuild, Capstone)',
+    how: 'IBM SkillsBuild\u2019s machine learning course, closed with a capstone: supervised and unsupervised learning, model training and evaluation in Python, building on my AI & ML diploma.',
+  },
+  {
+    id: 'ibm-ai',
+    issuer: 'IBM',
+    date: 'Dec 2025',
+    name: 'Artificial Intelligence (SkillsBuild, Capstone)',
+    how: 'The AI companion to the ML track — AI foundations, how models learn and reason, and a capstone project that put the ideas to work in a real solution.',
+  },
+  {
+    id: 'event-management',
+    issuer: 'Vijaybhoomi University',
+    date: 'Feb 2025',
+    name: 'Event Management',
+    how: 'Earned during my diploma year in Mumbai for planning and running campus events — practice at leading a team to a deadline, which turned out to be the same skill as running an incident.',
+  },
+];
+
 export const STEP_ICON_PATHS: Record<StepIcon, readonly string[]> = {
   talk: ['M20 18 L50 18', 'M20 27 L40 27', 'M8 10 Q8 4 14 4 L56 4 Q62 4 62 10 L62 34 Q62 40 56 40 L28 40 L16 52 L18 40 L14 40 Q8 40 8 34 Z'],
   sketch: ['M10 50 L14 36 L46 4 L58 16 L26 48 Z', 'M40 10 L52 22', 'M34 57 C44 50 54 60 66 52'],

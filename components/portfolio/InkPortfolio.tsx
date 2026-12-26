@@ -17,7 +17,14 @@ import {
 } from '@/lib/writing';
 import { Hero } from './Hero';
 import { FountainPen } from './Props';
-import { AboutSection, ContactSection, ProcessSection, SiteFooter, WorkSection } from './Sections';
+import {
+  AboutSection,
+  ContactSection,
+  CredentialsSection,
+  ProcessSection,
+  SiteFooter,
+  WorkSection,
+} from './Sections';
 import { SiteNav } from './SiteNav';
 import {
   buildSequence,
@@ -965,6 +972,7 @@ export default function InkPortfolio() {
           <AboutSection />
           <ProcessSection />
           <WorkSection />
+          <CredentialsSection />
           <ContactSection />
         </main>
 
