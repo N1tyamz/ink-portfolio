@@ -185,6 +185,7 @@ export const CERTIFICATIONS: ReadonlyArray<{
   date: string;
   name: string;
   how: string;
+  verify: string | null;
 }> = [
   {
     id: 'nasa-open-science',
@@ -192,6 +193,7 @@ export const CERTIFICATIONS: ReadonlyArray<{
     date: 'Aug 2026',
     name: 'Open Science 101',
     how: "Worked through NASA's Open Science 101 curriculum — open data, open code, open results and reproducible research — so the labs and papers I publish are ones other people can actually rerun.",
+    verify: 'https://drive.google.com/file/d/1UO_JTrtSgqqRMWCbgocuQNk-JmZesPoo/view',
   },
   {
     id: 'red-hat-rh124',
@@ -199,6 +201,7 @@ export const CERTIFICATIONS: ReadonlyArray<{
     date: 'Jun 2026',
     name: 'System Administration I (RH124 – RHA), v10',
     how: "Completed Red Hat's RH124 administration track on RHEL and passed its practical assessment: users and permissions, services, networking, storage, and fixing a broken system from the command line.",
+    verify: 'https://www.credly.com/badges/0f0f3edc-5c58-4762-821e-b1b06533680b',
   },
   {
     id: 'cisco-junior-cyber',
@@ -206,6 +209,7 @@ export const CERTIFICATIONS: ReadonlyArray<{
     date: 'Feb 2026',
     name: 'Junior Cybersecurity Analyst',
     how: 'Finished the Cisco Junior Cybersecurity Analyst path — threat actors, attack surfaces and defensive monitoring — alongside building my own SOC and ransomware-detection lab.',
+    verify: 'https://www.credly.com/badges/9aeff674-8766-4cc5-ac04-9f1fe84732e4',
   },
   {
     id: 'ibm-ml',
@@ -213,6 +217,7 @@ export const CERTIFICATIONS: ReadonlyArray<{
     date: 'Dec 2025',
     name: 'Machine Learning (SkillsBuild, Capstone)',
     how: 'IBM SkillsBuild\u2019s machine learning course, closed with a capstone: supervised and unsupervised learning, model training and evaluation in Python, building on my AI & ML diploma.',
+    verify: null,
   },
   {
     id: 'ibm-ai',
@@ -220,6 +225,7 @@ export const CERTIFICATIONS: ReadonlyArray<{
     date: 'Dec 2025',
     name: 'Artificial Intelligence (SkillsBuild, Capstone)',
     how: 'The AI companion to the ML track — AI foundations, how models learn and reason, and a capstone project that put the ideas to work in a real solution.',
+    verify: 'https://www.credly.com/badges/b37de6c9-850d-4c29-9728-5ed0ab907615',
   },
   {
     id: 'event-management',
@@ -227,6 +233,7 @@ export const CERTIFICATIONS: ReadonlyArray<{
     date: 'Feb 2025',
     name: 'Event Management',
     how: 'Earned during my diploma year in Mumbai for planning and running campus events — practice at leading a team to a deadline, which turned out to be the same skill as running an incident.',
+    verify: 'https://drive.google.com/file/d/1yuLvbWKrMYjJm6FpcGf_TVGpwjuJ8pGL/view',
   },
 ];
 

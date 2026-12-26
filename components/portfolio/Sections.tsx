@@ -166,6 +166,29 @@ export function CredentialsSection() {
                 </div>
                 <h4 className="cert-card__title">{cert.name}</h4>
                 <p className="cert-card__how">{cert.how}</p>
+                {cert.verify ? (
+                  <a
+                    className="cert-card__verify"
+                    href={cert.verify}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`Verify ${cert.name} — ${cert.issuer} (opens in a new tab)`}
+                  >
+                    Verify certificate
+                    <span className="cert-card__verify-arrow" aria-hidden="true">
+                      ↗
+                    </span>
+                    <svg
+                      className="cert-card__verify-line"
+                      viewBox="0 0 64 8"
+                      preserveAspectRatio="none"
+                      aria-hidden="true"
+                      focusable="false"
+                    >
+                      <path pathLength={1} d="M2 5.4 C13 2.2 25 6.8 38 4.1 S 55 2.8 62 4.8" />
+                    </svg>
+                  </a>
+                ) : null}
               </article>
             ))}
           </div>

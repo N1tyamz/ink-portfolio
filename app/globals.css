@@ -1267,12 +1267,64 @@ body {
 
 .cert-card__how {
   position: relative;
-  margin: 10px 0 0;
+  margin: 10px 0 20px;
   font-family: var(--font-sans);
   font-size: 14.5px;
   line-height: 1.6;
   color: var(--color-body);
   text-wrap: pretty;
+}
+
+.cert-card__verify {
+  position: relative;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: auto;
+  padding: 4px 2px 7px;
+  font-family: var(--font-hand);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.cert-card__verify-arrow {
+  display: inline-block;
+  transition: translate 0.22s cubic-bezier(0.22, 0.7, 0.25, 1);
+}
+
+.cert-card__verify:hover .cert-card__verify-arrow,
+.cert-card__verify:focus-visible .cert-card__verify-arrow {
+  translate: 3px -3px;
+}
+
+.cert-card__verify-line {
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  bottom: 0;
+  width: calc(100% + 6px);
+  height: 8px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.cert-card__verify-line path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.38s ease;
+}
+
+.cert-card__verify:hover .cert-card__verify-line path,
+.cert-card__verify:focus-visible .cert-card__verify-line path {
+  stroke-dashoffset: 0;
 }
 
 @media (max-width: 1023px) {
