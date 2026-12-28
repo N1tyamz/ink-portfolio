@@ -49,51 +49,128 @@ export const STEPS: ReadonlyArray<{ title: string; line: string; icon: StepIcon 
   },
 ];
 
+export type WorkCategory = 'medical' | 'cybersecurity' | 'ai' | 'creative';
+
 export type WorkId =
-  | 'qadam-hub'
+  | 'surgery-phase'
+  | 'covid-ct'
   | 'ransomware-soc'
   | 'threat-detection'
+  | 'qadam-hub'
   | 'municipal-triage'
   | 'neev'
+  | 'cue'
+  | 'ink-portfolio'
+  | 'github-profile'
   | 'saw-the-deep';
 
-export const WORK: ReadonlyArray<{
+export interface WorkLink {
+  label: string;
+  href: string;
+}
+
+export interface WorkProject {
   id: WorkId;
   name: string;
   line: string;
-  link: string;
+  links: ReadonlyArray<WorkLink>;
+  tags: ReadonlyArray<string>;
+  category: WorkCategory;
   palette: string;
   motif: string;
+}
+
+export const WORK_CATEGORIES: ReadonlyArray<{
+  id: WorkCategory;
+  label: string;
+  note: string;
 }> = [
   {
-    id: 'qadam-hub',
-    name: 'QADAM Hub',
-    line: 'Privacy-masked AI agent for student opportunities and CV-gap analysis (Nebius x NVIDIA Hackathon).',
-    link: 'https://github.com/N1tyamz',
-    palette: '#1b2560',
-    motif: 'shield-chat',
+    id: 'medical',
+    label: 'Medical projects',
+    note: 'Computer vision for the clinic: surgical video and chest CT scans, trained in PyTorch and shipped to run in the browser.',
+  },
+  {
+    id: 'cybersecurity',
+    label: 'Cybersecurity projects',
+    note: 'Detection engineering and incident response, from the attacker’s first rename to the alert on the analyst’s screen.',
+  },
+  {
+    id: 'ai',
+    label: 'AI projects',
+    note: 'Agents and advisors built under real constraints: student privacy, city services, unsafe buildings.',
+  },
+  {
+    id: 'creative',
+    label: 'Web & creative projects',
+    note: 'Audio, ink and prose: the builds that are not security or machine learning, kept just as close.',
+  },
+];
+
+export const WORK: ReadonlyArray<WorkProject> = [
+  {
+    id: 'surgery-phase',
+    name: 'Surgery Phase Recognizer',
+    line: 'A PyTorch EndoNet that labels 7 surgical phases and 7 tools across Cholec80 laparoscopy video, with BiLSTM/HMM smoothing and a live React + FastAPI studio.',
+    links: [
+      { label: 'Repo', href: 'https://github.com/N1tyamz/surgery-phase-recognizer' },
+      { label: 'Live demo', href: 'https://endonet-studio.cloud.run' },
+    ],
+    tags: ['PyTorch', 'BiLSTM + HMM', 'FastAPI'],
+    category: 'medical',
+    palette: '#0f4c5c',
+    motif: 'surgical-phase',
+  },
+  {
+    id: 'covid-ct',
+    name: 'COVID-19 CT Scan Classifier',
+    line: 'MobileNetV3-Large that sorts a chest CT slice into normal, COVID-19 or non-informative right in the browser — 99.76% on 2,956 held-out slices.',
+    links: [
+      { label: 'Repo', href: 'https://github.com/N1tyamz/covid-19-ct-classifier' },
+      { label: 'Live demo', href: 'https://covid-19-ct-classifier.vercel.app' },
+    ],
+    tags: ['MobileNetV3', 'ONNX Runtime Web', '99.76% test acc.'],
+    category: 'medical',
+    palette: '#0b7285',
+    motif: 'ct-slices',
   },
   {
     id: 'ransomware-soc',
     name: 'Ransomware SOC Lab',
-    line: 'Open-source incident response and ransomware detection lab built to run on standard hardware.',
-    link: 'https://github.com/N1tyamz/Ransomware-detection-SOC-lab',
+    line: 'Wazuh, Sysmon and Python lab that simulates a mass-rename ransomware burst on a Windows VM and fires MITRE ATT&CK-mapped alerts with an incident report.',
+    links: [{ label: 'Repo', href: 'https://github.com/N1tyamz/Ransomware-detection-SOC-lab' }],
+    tags: ['Wazuh', 'Sysmon', 'MITRE ATT&CK'],
+    category: 'cybersecurity',
     palette: '#2c303a',
     motif: 'terminal-grid',
   },
   {
     id: 'threat-detection',
     name: 'Real-Time Threat Detection',
-    line: 'Live network and intrusion monitoring engine designed for fast, accessible security triage.',
-    link: 'https://github.com/N1tyamz/Real_time_Threat_detection',
+    line: 'Kafka, Spark, Elasticsearch and Kibana pipeline that flags impossible travel and large data transfers in simulated login and network events.',
+    links: [{ label: 'Repo', href: 'https://github.com/N1tyamz/Real_time_Threat_detection' }],
+    tags: ['Kafka', 'Spark', 'Elasticsearch'],
+    category: 'cybersecurity',
     palette: '#c84b31',
     motif: 'radar-wave',
+  },
+  {
+    id: 'qadam-hub',
+    name: 'QADAM Hub',
+    line: 'Privacy-masked AI agent for student opportunities and CV-gap analysis (Nebius x NVIDIA Hackathon).',
+    links: [{ label: 'GitHub', href: 'https://github.com/N1tyamz' }],
+    tags: ['AI agent', 'Privacy-first', 'Hackathon'],
+    category: 'ai',
+    palette: '#1b2560',
+    motif: 'shield-chat',
   },
   {
     id: 'municipal-triage',
     name: 'Smart Municipal Triage',
     line: 'Closed-loop civic AI linking citizen & worker Telegram bots, a Mini App, and a city dashboard (HackAlem AI).',
-    link: 'https://github.com/N1tyamz',
+    links: [{ label: 'GitHub', href: 'https://github.com/N1tyamz' }],
+    tags: ['Telegram bots', 'Mini App', 'Dashboard'],
+    category: 'ai',
     palette: '#3a6b5c',
     motif: 'map-nodes',
   },
@@ -101,19 +178,61 @@ export const WORK: ReadonlyArray<{
     id: 'neev',
     name: 'Neev',
     line: 'WhatsApp Gemini AI structural safety advisor inspecting self-built home videos against IS 1893 & IS 456 codes.',
-    link: 'https://github.com/N1tyamz',
+    links: [{ label: 'GitHub', href: 'https://github.com/N1tyamz' }],
+    tags: ['Gemini', 'WhatsApp', 'IS 1893 & IS 456'],
+    category: 'ai',
     palette: '#d4a843',
     motif: 'blueprint-arch',
+  },
+  {
+    id: 'cue',
+    name: 'Cue',
+    line: 'A four-stem synth and multitouch mixer that turns an old phone into a desktop control deck — Web Audio in the browser, no samples, no cloud.',
+    links: [{ label: 'Repo', href: 'https://github.com/N1tyamz/cue' }],
+    tags: ['Web Audio', 'Next.js', 'MIT'],
+    category: 'creative',
+    palette: '#d3261b',
+    motif: 'mixer-deck',
+  },
+  {
+    id: 'ink-portfolio',
+    name: 'The Ink Portfolio',
+    line: 'The site you are reading: a fountain pen letters every heading and underline live as you scroll, in four switchable inks.',
+    links: [
+      { label: 'Repo', href: 'https://github.com/N1tyamz/ink-portfolio' },
+      { label: 'Live site', href: 'https://nityam-portfolio.wasmer.app/' },
+    ],
+    tags: ['Next.js 16', 'Canvas ink engine', 'React 19'],
+    category: 'creative',
+    palette: '#1b2560',
+    motif: 'ink-hero',
+  },
+  {
+    id: 'github-profile',
+    name: 'GitHub Profile',
+    line: 'My profile README as its own build: an animated banner, a live metrics card and project cards, all drawn as SVG.',
+    links: [{ label: 'Repo', href: 'https://github.com/N1tyamz/N1tyamz' }],
+    tags: ['README', 'SVG', 'Profile'],
+    category: 'creative',
+    palette: '#141312',
+    motif: 'profile-readme',
   },
   {
     id: 'saw-the-deep',
     name: 'The One Who Saw the Deep',
     line: 'An Ancient Mesopotamian detective novel I wrote and published on Amazon KDP in May 2026.',
-    link: 'https://github.com/N1tyamz',
+    links: [{ label: 'GitHub', href: 'https://github.com/N1tyamz' }],
+    tags: ['Novel', 'Amazon KDP'],
+    category: 'creative',
     palette: '#7a2e2e',
     motif: 'book-tablet',
   },
 ];
+
+export const WORK_GROUPS = WORK_CATEGORIES.map((category) => ({
+  ...category,
+  items: WORK.filter((project) => project.category === category.id),
+}));
 
 export const CREDENTIALS = {
   kicker: 'Education & certifications',

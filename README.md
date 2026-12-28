@@ -24,9 +24,13 @@ GitHub: [github.com/N1tyamz](https://github.com/N1tyamz) · Email: [nityamjain62
   stays put and the pen keeps writing. A *clear* button appears once you've doodled.
 - **About & skills** — bio and skill chips.
 - **Process** — Discover → Architect → Build → Launch, each with its own hand-drawn icon.
-- **Work** — six projects (QADAM Hub, Ransomware SOC Lab, Real-Time Threat Detection, Smart
-  Municipal Triage, Neev, and the published novel *The One Who Saw the Deep*), each with a custom
-  animated SVG visual built for the project rather than a stock screenshot.
+- **Work** — eleven projects drawn from every repository on GitHub that has something to show,
+  grouped into **Medical projects** (Surgery Phase Recognizer, COVID-19 CT Scan Classifier),
+  **Cybersecurity projects** (Ransomware SOC Lab, Real-Time Threat Detection), **AI projects**
+  (QADAM Hub, Smart Municipal Triage, Neev) and **Web & creative projects** (Cue, The Ink
+  Portfolio, GitHub Profile, and the published novel *The One Who Saw the Deep*). Each card carries
+  a custom SVG visual built for the project rather than a stock screenshot, stack tags and
+  repo / live links.
 - **Credentials** — education timeline (Astana IT University, Matsuo-Iwasawa Laboratory at the
   University of Tokyo, Vijaybhoomi University, CBSE) and certifications with verification links
   (NASA Open Science 101, Red Hat RH124, Cisco Junior Cybersecurity Analyst, IBM ML & AI, and more).
@@ -92,7 +96,9 @@ Almost everything you'd want to change lives in **`lib/data.ts`**:
 
 - `ME` — name, role, headline, bio, email and GitHub link.
 - `SKILLS` and `STEPS` — the chips and the four process cards.
-- `WORK` — add or edit projects (name, one-liner, link, palette colour, visual motif).
+- `WORK_CATEGORIES` and `WORK` — the work groups (Medical, Cybersecurity, AI, Web & creative) and
+  the projects inside them (name, one-liner, links, stack tags, category, palette, visual motif).
+  `WORK_GROUPS` is derived from the two and is what the Work section renders.
 - `EDUCATION` and `CERTIFICATIONS` — credential timeline and certificates, including
   `verify` URLs for the "verify" buttons.
 

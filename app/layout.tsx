@@ -32,7 +32,16 @@ export const metadata: Metadata = {
   description,
   generator: 'v0.app',
   authors: [{ name: 'Nityam Jain' }],
-  keywords: ['Nityam Jain', 'portfolio', 'cybersecurity', 'applied AI', 'security labs', 'author'],
+  keywords: [
+    'Nityam Jain',
+    'portfolio',
+    'cybersecurity',
+    'applied AI',
+    'medical AI',
+    'computer vision',
+    'security labs',
+    'author',
+  ],
   openGraph: {
     title: 'Nityam Jain — The Ink Portfolio',
     description,

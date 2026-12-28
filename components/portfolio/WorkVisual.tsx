@@ -450,12 +450,466 @@ function SawTheDeepVisual() {
   );
 }
 
+function SurgeryPhaseVisual() {
+  const phases = [52, 96, 140, 78, 64, 40, 30];
+  const phaseX = phases.reduce<number[]>((acc, w, i) => {
+    acc.push(i === 0 ? 84 : acc[i - 1] + phases[i - 1] + 4);
+    return acc;
+  }, []);
+  const playhead = phaseX[2] + phases[2] * 0.62;
+  const tools = ['grasper', 'hook', 'scissors', 'clip', 'irrigator', 'bag'];
+  const active = new Set([0, 1, 4]);
+  const rows = [
+    { y: 196, w: 232, pct: '94%', tone: '#0f4c5c' },
+    { y: 248, w: 46, pct: '9%', tone: '#7ba4aa' },
+    { y: 300, w: 22, pct: '5%', tone: '#7ba4aa' },
+  ];
+  return (
+    <BrowserFrame bg="#e7eff0" bar="#0f3b47" chrome="#f6f2e8" url="endonet-studio / phase recognition">
+      <rect x="56" y="104" width="520" height="448" rx="20" fill="#132a30" />
+      <ellipse cx="316" cy="306" rx="244" ry="166" fill="#43262c" />
+      <ellipse cx="336" cy="288" rx="170" ry="108" fill="#5a3238" />
+      <ellipse cx="206" cy="264" rx="64" ry="40" fill="#b96a63" />
+      <ellipse cx="430" cy="336" rx="86" ry="52" fill="#8f4540" />
+      <ellipse cx="300" cy="386" rx="110" ry="42" fill="#c9867a" opacity="0.85" />
+      <path d="M164 320 C 236 286 302 300 366 330" fill="none" stroke="#d99b8f" strokeWidth="5" strokeLinecap="round" opacity="0.6" />
+      <line x1="552" y1="536" x2="396" y2="336" stroke="#cfd6d8" strokeWidth="10" strokeLinecap="round" />
+      <line x1="396" y1="336" x2="366" y2="322" stroke="#e8eef0" strokeWidth="7" strokeLinecap="round" />
+      <line x1="396" y1="336" x2="374" y2="350" stroke="#e8eef0" strokeWidth="7" strokeLinecap="round" />
+      <circle cx="396" cy="336" r="8" fill="#9aa7aa" />
+
+      <rect x="80" y="126" width="236" height="32" rx="16" fill="#0c1f24" opacity="0.82" />
+      <text x="96" y="147" fontFamily={MONO} fontSize="14" fill="#e8eef0">
+        {'PHASE 3 / 7 · DISSECTING'}
+      </text>
+      <text x="552" y="148" textAnchor="end" fontFamily={MONO} fontSize="14" fill="#b7c9cb">
+        {'00:14:32'}
+      </text>
+
+      <rect x="80" y="490" width="472" height="40" rx="10" fill="#0c1f24" />
+      {phases.map((w, i) => (
+        <rect
+          key={i}
+          x={phaseX[i] + 2}
+          y={498}
+          width={w}
+          height={24}
+          rx="6"
+          fill={i === 2 ? '#e2a08f' : i < 2 ? '#3a5b62' : '#22424b'}
+        />
+      ))}
+      <line x1={playhead} y1="488" x2={playhead} y2="530" stroke="#f6f2e8" strokeWidth="3" />
+      <circle cx={playhead} cy="488" r="5" fill="#f6f2e8" />
+
+      <rect x="600" y="104" width="304" height="448" rx="20" fill="#f7f4ec" stroke="#c6d8da" strokeWidth="2" />
+      <rect x="628" y="132" width="140" height="14" rx="7" fill="#0f4c5c" opacity="0.85" />
+      <rect x="628" y="158" width="92" height="9" rx="4.5" fill="#9fb8bb" />
+
+      {rows.map((row) => (
+        <g key={row.y}>
+          <rect x="628" y={row.y} width={row.y === 196 ? 120 : row.y === 248 ? 76 : 100} height="10" rx="5" fill="#0f4c5c" opacity={row.y === 196 ? 0.78 : 0.32} />
+          <text x="876" y={row.y + 10} textAnchor="end" fontFamily={MONO} fontSize="13" fill="#0f4c5c">
+            {row.pct}
+          </text>
+          <rect x="628" y={row.y + 20} width="248" height="14" rx="7" fill="#e1eaea" />
+          <rect x="628" y={row.y + 20} width={row.w} height="14" rx="7" fill={row.tone} />
+        </g>
+      ))}
+
+      <line x1="628" y1="356" x2="876" y2="356" stroke="#d3e0e1" strokeWidth="2" />
+      <text x="628" y="382" fontFamily={MONO} fontSize="12" letterSpacing="1.5" fill="#7d9599">
+        {'TOOLS DETECTED'}
+      </text>
+      {tools.map((tool, i) => {
+        const x = 628 + (i % 3) * 86;
+        const y = 396 + Math.floor(i / 3) * 40;
+        const on = active.has(i);
+        return (
+          <g key={tool}>
+            <rect x={x} y={y} width="78" height="30" rx="15" fill={on ? '#0f4c5c' : '#e4eded'} />
+            <text x={x + 39} y={y + 19} textAnchor="middle" fontFamily={MONO} fontSize="11" fill={on ? '#f7f4ec' : '#7d9599'}>
+              {tool}
+            </text>
+          </g>
+        );
+      })}
+      <rect x="628" y="488" width="176" height="34" rx="17" fill="#0f4c5c" />
+      <text x="716" y="510" textAnchor="middle" fontFamily={MONO} fontSize="13" fill="#f7f4ec">
+        {'BiLSTM + HMM'}
+      </text>
+    </BrowserFrame>
+  );
+}
+
+function CovidCtVisual() {
+  const rows = [
+    { label: 'COVID-19 positive', pct: '96%', w: 353, tone: '#0b7285' },
+    { label: 'Normal', pct: '2%', w: 12, tone: '#8fb0b7' },
+    { label: 'Non-informative', pct: '2%', w: 12, tone: '#8fb0b7' },
+  ];
+  return (
+    <BrowserFrame bg="#eaf0f4" bar="#0b4a57" chrome="#f4f6f3" url="covid-19-ct-classifier / on-device inference">
+      <rect x="56" y="104" width="392" height="448" rx="22" fill="#0d1418" />
+      <g stroke="#8fb8c2" strokeWidth="3" strokeLinecap="round" fill="none">
+        <path d="M80 148 V128 H100" />
+        <path d="M424 148 V128 H404" />
+        <path d="M80 508 V528 H100" />
+        <path d="M424 508 V528 H404" />
+      </g>
+      <text x="80" y="172" fontFamily={MONO} fontSize="13" fill="#8fb8c2">
+        {'AXIAL · 512 × 512'}
+      </text>
+
+      <ellipse cx="252" cy="328" rx="150" ry="176" fill="#1c2a31" />
+      <ellipse cx="192" cy="336" rx="56" ry="102" fill="#070c10" stroke="#334b55" strokeWidth="3" />
+      <ellipse cx="312" cy="336" rx="56" ry="102" fill="#070c10" stroke="#334b55" strokeWidth="3" />
+      <ellipse cx="252" cy="362" rx="30" ry="40" fill="#334b55" />
+      <rect x="240" y="468" width="24" height="52" rx="6" fill="#334b55" />
+      <g fill="#7fa3ad" opacity="0.55">
+        <circle cx="176" cy="300" r="14" />
+        <circle cx="206" cy="352" r="10" />
+        <circle cx="300" cy="320" r="16" />
+        <circle cx="326" cy="372" r="9" />
+      </g>
+      <circle cx="176" cy="300" r="26" fill="none" stroke="#e6a694" strokeWidth="3" />
+      <circle cx="176" cy="300" r="4" fill="#e6a694" />
+      <text x="80" y="522" fontFamily={MONO} fontSize="13" fill="#6b8791">
+        {'no upload · runs locally'}
+      </text>
+
+      <rect x="472" y="104" width="432" height="448" rx="22" fill="#f7f8f5" stroke="#c8d8dc" strokeWidth="2" />
+      <text x="504" y="142" fontFamily={MONO} fontSize="12" letterSpacing="2" fill="#7d9599">
+        {'PREDICTION'}
+      </text>
+      <circle cx="522" cy="182" r="16" fill="#0b7285" />
+      <path d="M514 182 l6 6 l11 -13" fill="none" stroke="#f7f8f5" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+      <text x="550" y="191" fontSize="26" fontWeight="700" fill="#0b4a57">
+        COVID-19 positive
+      </text>
+
+      {rows.map((row, i) => {
+        const y = 234 + i * 48;
+        return (
+          <g key={row.label}>
+            <text x="504" y={y} fontSize="15" fontWeight="500" fill="#3b4a4e">
+              {row.label}
+            </text>
+            <text x="872" y={y} textAnchor="end" fontFamily={MONO} fontSize="14" fill="#0b4a57">
+              {row.pct}
+            </text>
+            <rect x="504" y={y + 12} width="368" height="12" rx="6" fill="#dfe9ec" />
+            <rect x="504" y={y + 12} width={row.w} height="12" rx="6" fill={row.tone} />
+          </g>
+        );
+      })}
+
+      <line x1="504" y1="382" x2="872" y2="382" stroke="#d7e3e6" strokeWidth="2" />
+      <rect x="504" y="402" width="170" height="34" rx="17" fill="#0b7285" />
+      <text x="589" y="424" textAnchor="middle" fontFamily={MONO} fontSize="13" fill="#f7f8f5">
+        {'MobileNetV3-Large'}
+      </text>
+      <rect x="686" y="402" width="176" height="34" rx="17" fill="#dfe9ec" />
+      <text x="774" y="424" textAnchor="middle" fontFamily={MONO} fontSize="13" fill="#0b4a57">
+        {'ONNX Runtime Web'}
+      </text>
+      <text x="504" y="472" fontFamily={MONO} fontSize="14" fill="#0b4a57">
+        {'99.76% test accuracy'}
+      </text>
+      <text x="504" y="496" fontFamily={MONO} fontSize="13" fill="#5a7379">
+        {'2,956 held-out slices'}
+      </text>
+      <text x="504" y="524" fontFamily={MONO} fontSize="12" fill="#8aa0a5">
+        {'educational project, not a medical device'}
+      </text>
+    </BrowserFrame>
+  );
+}
+
+function CueVisual() {
+  const padLabels = ['Talk', 'Mute', 'Lamps', 'Music', 'Scene', 'Reset'];
+  const channels = [
+    { label: 'VOX', knob: 344, lit: 9 },
+    { label: 'DRUMS', knob: 310, lit: 4 },
+    { label: 'BASS', knob: 374, lit: 7 },
+    { label: 'SYNTH', knob: 300, lit: 3 },
+    { label: 'MST', knob: 328, lit: 6 },
+  ];
+  const qr: Array<{ col: number; row: number }> = [];
+  for (let row = 0; row < 13; row++) {
+    for (let col = 0; col < 13; col++) {
+      const inFinder = (row < 4 && col < 4) || (row < 4 && col > 8) || (row > 8 && col < 4);
+      if (inFinder) continue;
+      if ((row * 7 + col * 5 + row * col) % 4 === 0) qr.push({ col, row });
+    }
+  }
+  const finders = [
+    { x: 634, y: 346 },
+    { x: 724, y: 346 },
+    { x: 634, y: 436 },
+  ];
+  return (
+    <BrowserFrame bg="#f0ebe2" bar="#d3261b" chrome="#f7f2e8" url="cue / studio mixer">
+      <rect x="56" y="98" width="536" height="112" rx="18" fill="#f7f2e8" stroke="#dad4c8" strokeWidth="2" />
+      <circle cx="112" cy="154" r="30" fill="#d3261b" />
+      <path d="M104 140 L130 154 L104 168 Z" fill="#f7f2e8" />
+      <text x="164" y="149" fontSize="25" fontStyle="italic" fill="#17171a" style={{ fontFamily: 'var(--font-instrument), Georgia, serif' }}>
+        The Swan and the Moon
+      </text>
+      <text x="164" y="180" fontFamily={MONO} fontSize="13" fill="#8b8880">
+        {'92 BPM · A minor · 4 synthesized stems'}
+      </text>
+
+      <rect x="56" y="226" width="536" height="332" rx="20" fill="#17171a" />
+      {channels.map((ch, i) => {
+        const center = 128 + i * 100;
+        return (
+          <g key={ch.label}>
+            <text x={center} y="264" textAnchor="middle" fontFamily={MONO} fontSize="12" letterSpacing="1" fill="#8b8880">
+              {ch.label}
+            </text>
+            <rect x={center - 3} y="282" width="6" height="176" rx="3" fill="#34333a" />
+            <rect x={center - 17} y={ch.knob} width="34" height="22" rx="6" fill="#f7f2e8" />
+            <rect x={center - 9} y={ch.knob + 9} width="18" height="4" rx="2" fill="#d3261b" />
+            {Array.from({ length: 12 }).map((_, s) => {
+              const on = s < ch.lit;
+              const hot = s === ch.lit - 1 && ch.lit >= 5;
+              return (
+                <rect
+                  key={s}
+                  x={center + 24}
+                  y={286 + s * 14}
+                  width="18"
+                  height="9"
+                  rx="2.5"
+                  fill={on ? (hot ? '#d3261b' : '#f7f2e8') : '#2e2d33'}
+                />
+              );
+            })}
+          </g>
+        );
+      })}
+
+      <rect x="608" y="98" width="296" height="206" rx="20" fill="#d3261b" />
+      {padLabels.map((label, i) => {
+        const x = 624 + (i % 2) * 138;
+        const y = 116 + Math.floor(i / 2) * 58;
+        return (
+          <g key={label}>
+            <rect x={x} y={y} width="126" height="44" rx="14" fill="#f7f2e8" opacity="0.95" />
+            <text x={x + 63} y={y + 28} textAnchor="middle" fontFamily={MONO} fontSize="14" fill="#17171a">
+              {label}
+            </text>
+          </g>
+        );
+      })}
+
+      <rect x="608" y="320" width="296" height="238" rx="20" fill="#f7f2e8" stroke="#dad4c8" strokeWidth="2" />
+      {finders.map((f) => (
+        <g key={`${f.x}-${f.y}`}>
+          <rect x={f.x} y={f.y} width="27" height="27" rx="4" fill="#17171a" />
+          <rect x={f.x + 4} y={f.y + 4} width="19" height="19" rx="2" fill="#f7f2e8" />
+          <rect x={f.x + 8} y={f.y + 8} width="11" height="11" rx="2" fill="#17171a" />
+        </g>
+      ))}
+      {qr.map((m) => (
+        <rect key={`${m.col}-${m.row}`} x={634 + m.col * 9} y={346 + m.row * 9} width="8" height="8" rx="1.5" fill="#17171a" />
+      ))}
+      <text x="770" y="382" fontFamily={MONO} fontSize="12" letterSpacing="1.5" fill="#8b8880">
+        {'ROOM'}
+      </text>
+      <text x="770" y="430" fontFamily={MONO} fontSize="38" fontWeight="700" fill="#17171a">
+        K7Q2
+      </text>
+      <text x="770" y="462" fontFamily={MONO} fontSize="12" fill="#8b8880">
+        {'scan to pair'}
+      </text>
+      <text x="770" y="480" fontFamily={MONO} fontSize="12" fill="#8b8880">
+        {'a spare phone'}
+      </text>
+      <text x="634" y="528" fontFamily={MONO} fontSize="12" fill="#8b8880">
+        {'phone in the drawer → control deck'}
+      </text>
+    </BrowserFrame>
+  );
+}
+
+function InkPortfolioVisual() {
+  const inks = ['#1b2560', '#2343c4', '#ff5a36', '#1f7a4d'];
+  return (
+    <>
+      <defs>
+        <pattern id="ip-dots" width="26" height="26" patternUnits="userSpaceOnUse">
+          <circle cx="1.5" cy="1.5" r="1.5" fill="#d8d0bf" />
+        </pattern>
+      </defs>
+      <BrowserFrame bg="#f6f2e9" bar="#16161a" chrome="#f3efe4" url="nityam-portfolio.wasmer.app">
+        <rect x="0" y="58" width="960" height="542" fill="url(#ip-dots)" />
+        <text x="88" y="148" fontFamily={MONO} fontSize="22" fill="#6c675d">
+          {"hi, i'm nityam,"}
+        </text>
+        <text
+          x="70"
+          y="326"
+          fontSize="186"
+          fontWeight="700"
+          fill="#1b2560"
+          transform="rotate(-4 320 280)"
+          style={{ fontFamily: "var(--font-hand), 'Segoe Print', cursive" }}
+        >
+          portfolio
+        </text>
+        <path
+          d="M104 356 C 196 336 236 380 330 362 S 478 334 598 360 S 690 372 706 352"
+          fill="none"
+          stroke="#ff5a36"
+          strokeWidth="7"
+          strokeLinecap="round"
+        />
+        <path
+          d="M150 388 C 230 374 288 398 380 386"
+          fill="none"
+          stroke="#ff5a36"
+          strokeWidth="4"
+          strokeLinecap="round"
+          opacity="0.7"
+        />
+        <text
+          x="90"
+          y="438"
+          fontSize="30"
+          fontStyle="italic"
+          fill="#16161a"
+          style={{ fontFamily: 'var(--font-instrument), Georgia, serif' }}
+        >
+          I build systems that stay resilient—
+        </text>
+        <text
+          x="90"
+          y="476"
+          fontSize="30"
+          fontStyle="italic"
+          fill="#16161a"
+          style={{ fontFamily: 'var(--font-instrument), Georgia, serif' }}
+        >
+          and feel human.
+        </text>
+
+        {inks.map((ink, i) => (
+          <circle key={ink} cx={104 + i * 36} cy={522} r="13" fill={ink} />
+        ))}
+        <circle cx="104" cy="522" r="19" fill="none" stroke="#16161a" strokeWidth="2.5" />
+        <text x="240" y="528" fontFamily={MONO} fontSize="13" fill="#6c675d">
+          {'four inks · click the bottle'}
+        </text>
+
+        <rect x="792" y="170" width="88" height="30" rx="10" fill="#16161a" />
+        <rect x="808" y="198" width="56" height="44" rx="8" fill="#f0e9da" stroke="#16161a" strokeWidth="3" />
+        <rect x="764" y="238" width="144" height="214" rx="26" fill="#f0e9da" stroke="#16161a" strokeWidth="3" />
+        <rect x="776" y="352" width="120" height="88" rx="14" fill="#1b2560" />
+        <rect x="796" y="294" width="80" height="40" rx="8" fill="#f6f2e9" stroke="#16161a" strokeWidth="2" />
+        <text x="836" y="320" textAnchor="middle" fontFamily={MONO} fontSize="13" fill="#16161a">
+          INK
+        </text>
+      </BrowserFrame>
+    </>
+  );
+}
+
+function ProfileVisual() {
+  const badges = [
+    { label: 'RED TEAM', x: 76, y: 402, w: 92 },
+    { label: 'AI', x: 176, y: 402, w: 44 },
+    { label: 'APPLIED AI', x: 76, y: 438, w: 102 },
+    { label: 'WEB', x: 186, y: 438, w: 56 },
+    { label: 'TOKYO, JP', x: 76, y: 474, w: 100 },
+  ];
+  const langs = [
+    { label: 'Python', w: 237, color: '#d3261b', segX: 364, dotX: 370 },
+    { label: 'TypeScript', w: 165, color: '#141312', segX: 601, dotX: 524 },
+    { label: 'CSS', w: 72, color: '#96938c', segX: 766, dotX: 690 },
+  ];
+  return (
+    <BrowserFrame bg="#f4f0e8" bar="#141312" chrome="#f4f0e8" url="github.com/N1tyamz — README.md">
+      <rect x="56" y="96" width="848" height="150" rx="18" fill="#141312" />
+      <rect x="92" y="118" width="88" height="26" rx="13" fill="#d3261b" />
+      <text x="136" y="136" textAnchor="middle" fontFamily={MONO} fontSize="11" letterSpacing="1" fill="#f4f0e8">
+        {'RED TEAM'}
+      </text>
+      <text x="92" y="196" fontSize="42" fontWeight="700" fill="#f4f0e8">
+        Nityam Jain
+      </text>
+      <text x="92" y="226" fontFamily={MONO} fontSize="14" fill="#96938c">
+        {'Forlàn · @N1tyamz · Red Team, Applied AI & Web Systems'}
+      </text>
+      <text x="876" y="136" textAnchor="end" fontFamily={MONO} fontSize="11" letterSpacing="1" fill="#96938c">
+        {'PROFILE README'}
+      </text>
+
+      <rect x="56" y="270" width="260" height="274" rx="18" fill="#ffffff" stroke="#e0dbd0" strokeWidth="2" />
+      <circle cx="116" cy="334" r="34" fill="#141312" />
+      <text x="116" y="343" textAnchor="middle" fontSize="24" fontWeight="700" fill="#f4f0e8">
+        NJ
+      </text>
+      <rect x="166" y="314" width="110" height="12" rx="6" fill="#141312" opacity="0.85" />
+      <rect x="166" y="336" width="74" height="9" rx="4.5" fill="#a8a49b" />
+      <line x1="76" y1="388" x2="296" y2="388" stroke="#eae5da" strokeWidth="2" />
+      {badges.map((b) => (
+        <g key={b.label}>
+          <rect x={b.x} y={b.y} width={b.w} height="26" rx="13" fill="none" stroke="#d3261b" strokeWidth="2" />
+          <text x={b.x + b.w / 2} y={b.y + 17} textAnchor="middle" fontFamily={MONO} fontSize="11" fill="#d3261b">
+            {b.label}
+          </text>
+        </g>
+      ))}
+
+      <rect x="340" y="270" width="564" height="164" rx="18" fill="#ffffff" stroke="#e0dbd0" strokeWidth="2" />
+      <text x="364" y="300" fontFamily={MONO} fontSize="12" letterSpacing="1.5" fill="#96938c">
+        {'SELECTED PROJECTS'}
+      </text>
+      {[0, 1, 2].map((i) => {
+        const x = 364 + i * 180;
+        return (
+          <g key={i}>
+            <rect x={x} y="318" width="160" height="104" rx="12" fill="#141312" />
+            <rect x={x + 16} y="334" width="22" height="8" rx="4" fill="#d3261b" />
+            <rect x={x + 16} y="354" width={i === 1 ? 108 : 96} height="10" rx="5" fill="#f4f0e8" opacity="0.9" />
+            <rect x={x + 16} y="374" width="70" height="8" rx="4" fill="#96938c" />
+            <rect x={x + 16} y="392" width="48" height="16" rx="8" fill="#d3261b" />
+          </g>
+        );
+      })}
+
+      <rect x="340" y="450" width="564" height="94" rx="18" fill="#ffffff" stroke="#e0dbd0" strokeWidth="2" />
+      <text x="364" y="480" fontFamily={MONO} fontSize="12" letterSpacing="1.5" fill="#96938c">
+        {'TOP LANGUAGES'}
+      </text>
+      <rect x="364" y="494" width="516" height="14" rx="7" fill="#ece7dc" />
+      {langs.map((l) => (
+        <rect key={l.label} x={l.segX} y="494" width={l.w} height="14" rx="7" fill={l.color} />
+      ))}
+      {langs.map((l) => (
+        <g key={l.label}>
+          <circle cx={l.dotX} cy="524" r="5" fill={l.color} />
+          <text x={l.dotX + 12} y="528" fontFamily={MONO} fontSize="12" fill="#3f3c36">
+            {l.label}
+          </text>
+        </g>
+      ))}
+    </BrowserFrame>
+  );
+}
+
 const VISUALS: Record<WorkId, () => ReactNode> = {
-  'qadam-hub': QadamVisual,
+  'surgery-phase': SurgeryPhaseVisual,
+  'covid-ct': CovidCtVisual,
   'ransomware-soc': RansomwareVisual,
   'threat-detection': ThreatVisual,
+  'qadam-hub': QadamVisual,
   'municipal-triage': MunicipalVisual,
   neev: NeevVisual,
+  cue: CueVisual,
+  'ink-portfolio': InkPortfolioVisual,
+  'github-profile': ProfileVisual,
   'saw-the-deep': SawTheDeepVisual,
 };
 

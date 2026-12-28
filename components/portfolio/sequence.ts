@@ -247,6 +247,7 @@ export function buildSequence(root: HTMLElement, group: SVGGElement): BuildResul
     stepNums: STEPS.map((_, i) => q<HTMLElement>(`[data-step-num="${i}"]`)),
     iconBoxes: STEPS.map((_, i) => q<HTMLElement>(`[data-icon-box="${i}"]`)),
     workCards: qa<HTMLElement>('#work [data-card]'),
+    workGroups: qa<HTMLElement>('#work [data-work-group]'),
     certCards: qa<HTMLElement>('#credentials [data-card]'),
     contactSection: q<HTMLElement>('[data-contact-section]'),
     contactBtn: q<HTMLElement>('[data-contact-btn]'),
@@ -555,7 +556,17 @@ export function buildSequence(root: HTMLElement, group: SVGGElement): BuildResul
   }
 
   /* ------------------------------ 4. Work -------------------------- */
-  const workPiece = makeWrite('work', els.work, raw.work, [{ key: 'work-kicker', at: 0.08 }]);
+  const workFades: FadeTrigger[] = [
+    { key: 'work-kicker', at: 0.08 },
+    { key: 'work-lede', at: 0.24 },
+  ];
+  els.workGroups.forEach((_, i) => {
+    workFades.push({
+      key: `work-group-${i}`,
+      at: 0.4 + (i / Math.max(els.workGroups.length, 1)) * 0.5,
+    });
+  });
+  const workPiece = makeWrite('work', els.work, raw.work, workFades);
   addThreadTo(writeStart(workPiece));
   scheduleWrite(workPiece);
   prevPoint = writeEnd(workPiece);

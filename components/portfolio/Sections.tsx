@@ -9,7 +9,7 @@ import {
   SKILLS,
   STEP_ICON_PATHS,
   STEPS,
-  WORK,
+  WORK_GROUPS,
 } from '@/lib/data';
 import { Handwritten } from './Handwritten';
 import { WaxSeal } from './Props';
@@ -84,27 +84,72 @@ export function WorkSection() {
           Selected work
         </p>
         <Handwritten id="work-title" className="hand-heading" text="Things I've built." writeKey="work" />
+        <p className="work-lede" data-fade="work-lede">
+          Every repository on my GitHub that has something to show, sorted by what it is for — plus a
+          few builds that live outside a repository.
+        </p>
 
-        <div className="work-grid">
-          {WORK.map((project) => (
-            <a
-              key={project.id}
-              className="work-card"
-              data-card
-              href={project.link}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <span className="work-card__tape" aria-hidden="true" />
-              <span className="work-card__visual" aria-hidden="true">
-                <WorkVisual id={project.id} />
+        {WORK_GROUPS.map((group, groupIndex) => (
+          <div key={group.id} className="work-group">
+            <div className="work-group__head" data-fade={`work-group-${groupIndex}`} data-work-group>
+              <h3 className="work-group__title">{group.label}</h3>
+              <span className="work-group__count">
+                {group.items.length} {group.items.length === 1 ? 'project' : 'projects'}
               </span>
-              <h3 className="work-card__title">{project.name}</h3>
-              <p className="work-card__line">{project.line}</p>
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          ))}
-        </div>
+              <p className="work-group__note">{group.note}</p>
+            </div>
+
+            <div className="work-grid">
+              {group.items.map((project) => {
+                const primary = project.links[0];
+                return (
+                  <article key={project.id} className="work-card" data-card>
+                    <span className="work-card__tape" aria-hidden="true" />
+                    <a
+                      className="work-card__visual"
+                      href={primary.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      tabIndex={-1}
+                      aria-hidden="true"
+                    >
+                      <WorkVisual id={project.id} />
+                    </a>
+                    <h4 className="work-card__title">
+                      <a href={primary.href} target="_blank" rel="noopener noreferrer">
+                        {project.name}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </h4>
+                    <p className="work-card__line">{project.line}</p>
+                    <ul className="work-card__tags" aria-label={`${project.name} stack`}>
+                      {project.tags.map((tag) => (
+                        <li key={tag}>{tag}</li>
+                      ))}
+                    </ul>
+                    <div className="work-card__links">
+                      {project.links.map((link) => (
+                        <a
+                          key={link.href}
+                          className="work-card__link"
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`${project.name}: ${link.label} (opens in a new tab)`}
+                        >
+                          {link.label}
+                          <span className="work-card__arrow" aria-hidden="true">
+                            ↗
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
     </section>
   );
